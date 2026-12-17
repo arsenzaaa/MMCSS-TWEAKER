@@ -1,0 +1,197 @@
+<Window x:Class="MmcssTweaker.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:MmcssTweaker.App"
+    Title="MMCSS Tweaker" Width="1000" Height="744" MinWidth="760" MinHeight="460"
+    WindowStartupLocation="CenterScreen" FontFamily="Segoe UI Variable Text" FontSize="14" UseLayoutRounding="True">
+    <Window.InputBindings>
+        <KeyBinding Key="F12" Command="{Binding ToggleConsoleCommand}"/>
+    </Window.InputBindings>
+    <Border Background="{DynamicResource ShellBrush}">
+    <Grid Margin="12,12,12,14">
+        <Grid.Style>
+            <Style TargetType="Grid">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Busy}" Value="True"><Setter Property="IsEnabled" Value="False"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="204"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel Margin="0,10,8,0">
+            <StackPanel DockPanel.Dock="Top" Margin="12,0,0,22">
+                <TextBlock Text="MMCSS Tweaker" FontWeight="SemiBold" FontSize="19"/>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" Visibility="{Binding ConsoleOpen,Converter={StaticResource Visible}}" Margin="6,10">
+                    <TextBlock Text="{Binding L[Driver]}" FontWeight="SemiBold"/>
+                    <ComboBox SelectedIndex="{Binding DriverIndex,Mode=TwoWay}" Margin="0,6" x:Name="DriverChoice"
+                              AutomationProperties.Name="{Binding L[Driver]}">
+                        <ComboBoxItem Content="{Binding L[Detect]}"/>
+                        <ComboBoxItem Content="NDIS"/>
+                        <ComboBoxItem Content="NetAdapterCx"/>
+                    </ComboBox>
+                    <TextBlock Style="{StaticResource Note}"><Run Text="{Binding L[Detected],Mode=OneWay}"/> · <Run Text="{Binding DetectedDriver,Mode=OneWay}"/></TextBlock>
+                    <TextBlock Style="{StaticResource Note}" Text="{Binding L[DebugHint]}"/>
+                    <Button x:Name="PreviewWelcome" Content="{Binding L[FirstRun]}" Margin="0,10,0,0"
+                            HorizontalAlignment="Stretch" Click="OpenWelcome"/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <ListBox x:Name="Navigation" SelectedIndex="{Binding Page,Mode=TwoWay}" BorderThickness="0" Background="Transparent"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Navigation">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource NavigationItem}">
+                                <EventSetter Event="MouseEnter" Handler="NavigationHover"/>
+                                <EventSetter Event="MouseLeave" Handler="NavigationHover"/>
+                                <EventSetter Event="Selected" Handler="NavigationSelected"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Margin="0,6">
+                                <TextBlock Text="&#xE770;" Style="{StaticResource Icon}"/>
+                                <TextBlock Text="{Binding L[System]}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Margin="0,6">
+                                <TextBlock Text="&#xE767;" Style="{StaticResource Icon}"/>
+                                <TextBlock Text="{Binding L[Audio]}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Margin="0,6">
+                                <TextBlock Text="&#xE968;" Style="{StaticResource Icon}"/>
+                                <TextBlock Text="{Binding L[Network]}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Margin="0,6">
+                                <TextBlock Text="&#xE777;" Style="{StaticResource Icon}"/>
+                                <TextBlock Text="{Binding L[Backups]}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Margin="0,6">
+                                <TextBlock Text="&#xE713;" Style="{StaticResource Icon}"/>
+                                <TextBlock Text="{Binding L[Settings]}"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                    </ListBox>
+                    <TextBlock Margin="14,14,0,6">
+                        <Hyperlink x:Name="DocumentationLink" Click="OpenDocumentation"><Run Text="{Binding L[Documentation],Mode=OneWay}"/></Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+        <DockPanel Grid.Column="1" Margin="14,0,0,0">
+            <DockPanel DockPanel.Dock="Top" Margin="0,4,16,16">
+                <Button DockPanel.Dock="Right" Command="{Binding RefreshCommand}" IsEnabled="{Binding Live}" ToolTip="{Binding L[Refresh]}"
+                        AutomationProperties.Name="{Binding L[Refresh]}" FontFamily="Segoe Fluent Icons" Content="&#xE72C;"/>
+                <TextBlock Text="{Binding Title}" FontSize="28" FontWeight="SemiBold"/>
+            </DockPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,16,12" x:Name="Priorities"
+                    Visibility="{Binding Editing,Converter={StaticResource Visible}}">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding DriverBadge}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding L[Preview]}" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <ItemsControl ToolTip="{Binding L[AudioEstimateHint]}" ItemsSource="{Binding Preview}" Margin="0,6,0,0" Grid.IsSharedSizeScope="True">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="PriorityLabels"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Label}" Opacity="0.8" FontSize="13" Margin="0,0,16,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Foreground="{DynamicResource PriorityBrush}"
+                                               FontSize="13" FontWeight="Bold" TextWrapping="Wrap"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" FontSize="13" x:Name="ResponsivenessNote"
+                               Visibility="{Binding MmcssDisabled,Converter={StaticResource Visible}}">
+                        <Hyperlink NavigateUri="https://github.com/Seniroad/Computer-RU-Setup-guide/blob/main/guide/Explorations.md#systemresponsiveness"
+                                   RequestNavigate="OpenDeveloper"><Run Text="{Binding L[ResponsivenessNote],Mode=OneWay}"/></Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,8,16,0">
+                <ProgressBar Height="3" IsIndeterminate="{Binding Busy}" Visibility="{Binding Busy,Converter={StaticResource Visible}}"/>
+                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" MaxHeight="64" ToolTip="{Binding Message}" AutomationProperties.LiveSetting="Polite"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0" Visibility="{Binding Editing,Converter={StaticResource Visible}}">
+                    <TextBlock Text="{Binding ProfileLabel}" Visibility="{Binding HasPreview,Converter={StaticResource Visible}}"
+                               VerticalAlignment="Center" Margin="0,0,14,0" FontWeight="SemiBold"/>
+                    <Button x:Name="OptimizeButton" Click="ChooseProfile" Content="{Binding L[Optimize]}" IsEnabled="{Binding CanOptimize}" Margin="0,0,10,0"/>
+                    <Button Command="{Binding ApplyCommand}" Content="{Binding ApplyLabel}" IsEnabled="{Binding CanApply}"
+                            Style="{DynamicResource AccentButtonStyle}" MinWidth="120"/>
+                </StackPanel>
+            </StackPanel>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" x:Name="Scroll">
+                <StackPanel x:Name="PageContent" Margin="0,0,16,0">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform x:Name="PageOffset"/>
+                    </StackPanel.RenderTransform>
+                    <StackPanel Margin="0,2,0,12" Visibility="{Binding AudioPage,Converter={StaticResource Visible}}">
+                        <TextBlock Text="{Binding L[AudioHint]}" Style="{StaticResource Note}"/>
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding VisibleFields}">
+                        <ItemsControl.ItemTemplate><DataTemplate><local:FieldCard/></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Visibility="{Binding BackupPage,Converter={StaticResource Visible}}">
+                        <TextBlock Text="{Binding L[Hint]}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Command="{Binding BackupCommand}" Content="{Binding L[Save]}" IsEnabled="{Binding Live}" Margin="0,0,8,0"/>
+                            <Button Command="{Binding RestoreCommand}" Content="{Binding L[Restore]}" IsEnabled="{Binding HasSelection}"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding L[Empty]}" Margin="0,16,0,0" Visibility="{Binding Empty,Converter={StaticResource Visible}}"/>
+                        <ListBox x:Name="BackupList" Visibility="{Binding HasBackups,Converter={StaticResource Visible}}"
+                                 ItemsSource="{Binding Files}" SelectedItem="{Binding Selected}" Margin="0,14,0,0"
+                                 AutomationProperties.Name="{Binding L[Backups]}" MaxHeight="350"/>
+                        <Border Style="{StaticResource Card}" Margin="0,18,0,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding L[ResetHint]}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                <Button x:Name="ResetDefaults" Content="{Binding L[Reset]}" HorizontalAlignment="Left"
+                                        Command="{Binding ResetCommand}" IsEnabled="{Binding Live}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding OptionsPage,Converter={StaticResource Visible}}">
+                        <Border Style="{StaticResource Card}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" Width="165" SelectedIndex="{Binding Theme}" AutomationProperties.Name="{Binding L[Theme]}">
+                                    <ComboBoxItem Content="{Binding L[Auto]}"/>
+                                    <ComboBoxItem Content="{Binding L[Light]}"/>
+                                    <ComboBoxItem Content="{Binding L[Dark]}"/>
+                                </ComboBox>
+                                <TextBlock Text="{Binding L[Theme]}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <DockPanel>
+                                <ComboBox DockPanel.Dock="Right" Width="165" SelectedIndex="{Binding LanguageIndex,Mode=TwoWay}"
+                                          AutomationProperties.Name="{Binding L[Language]}" x:Name="LanguageChoice">
+                                    <ComboBoxItem Content="English"/>
+                                    <ComboBoxItem Content="Русский"/>
+                                </ComboBox>
+                                <TextBlock Text="{Binding L[Language]}" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </Border>
+                        <TextBlock Margin="4,14,0,10" Text="{Binding L[Developers]}" FontWeight="SemiBold"/>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock><Bold>arsenza:</Bold>  <Hyperlink NavigateUri="https://github.com/arsenzaaa" RequestNavigate="OpenDeveloper">GitHub</Hyperlink>, <Hyperlink NavigateUri="https://t.me/arsenzaa" RequestNavigate="OpenDeveloper">Telegram</Hyperlink></TextBlock>
+                                <TextBlock Margin="0,10,0,0"><Bold>Seniro:</Bold>  <Hyperlink NavigateUri="https://github.com/Seniroad" RequestNavigate="OpenDeveloper">GitHub</Hyperlink></TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
+    </Border>
+</Window>

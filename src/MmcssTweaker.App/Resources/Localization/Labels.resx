@@ -1,0 +1,336 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <data name="System_MaxThreadsPerProcess_Help" xml:space="preserve">
+    <value>8–128. Maximum number of MMCSS threads per process. Values outside this range default to 32.</value>
+  </data>
+  <data name="System_MaxThreadsPerProcess_Desc" xml:space="preserve">
+    <value>8–128. Maximum number of MMCSS threads per process. Values outside this range default to 32.</value>
+  </data>
+  <data name="System_MaxThreadsTotal_Help" xml:space="preserve">
+    <value>64–65535. Maximum number of MMCSS threads across all processes. Values outside this range default to 256.</value>
+  </data>
+  <data name="System_MaxThreadsTotal_Desc" xml:space="preserve">
+    <value>64–65535. Maximum number of MMCSS threads across all processes. Values outside this range default to 256.</value>
+  </data>
+  <data name="System_NetworkThrottlingIndex_Help" xml:space="preserve">
+    <value>1–70. Limits the receive batch size in NDIS (NBLs). FFFFFFFF disables throttling and the associated NDIS worker.</value>
+  </data>
+  <data name="System_NetworkThrottlingIndex_Desc" xml:space="preserve">
+    <value>1–70. Limits the receive batch size in NDIS (NBLs). FFFFFFFF disables throttling and the associated NDIS worker.</value>
+  </data>
+  <data name="Reason_NetworkThrottling_Unlimited" xml:space="preserve">
+    <value>FFFFFFFF disables the throttling mechanism and the NDIS thread</value>
+  </data>
+  <data name="System_SchedulerTimerResolution_Help" xml:space="preserve">
+    <value>1–10000. Minimum delay requested by MMCSS for a timed yield, in 100 ns units. 10000 equals 1 ms.</value>
+  </data>
+  <data name="System_SchedulerTimerResolution_Desc" xml:space="preserve">
+    <value>1–10000. Minimum delay requested by MMCSS for a timed yield, in 100 ns units. 10000 equals 1 ms.</value>
+  </data>
+  <data name="System_NoLazyMode_Help" xml:space="preserve">
+    <value>0 allows Lazy Mode when other threads have enough CPU time. 1 skips this check.</value>
+  </data>
+  <data name="System_NoLazyMode_Desc" xml:space="preserve">
+    <value>0 allows Lazy Mode when other threads have enough CPU time. 1 skips this check.</value>
+  </data>
+  <data name="System_SchedulerPeriod_Help" xml:space="preserve">
+    <value>50000–1000000. MMCSS scheduling period in 100 ns units (5–100 ms). SystemResponsiveness sets the share spent in the Exhausted phase.</value>
+  </data>
+  <data name="System_SchedulerPeriod_Desc" xml:space="preserve">
+    <value>50000–1000000. MMCSS scheduling period in 100 ns units (5–100 ms). SystemResponsiveness sets the share spent in the Exhausted phase.</value>
+  </data>
+  <data name="System_SystemResponsiveness_Help" xml:space="preserve">
+    <value>10–100. Percentage of each period that MMCSS spends at reduced thread priority. Values round down to a multiple of ten. 100 disables MMCSS.</value>
+  </data>
+  <data name="System_SystemResponsiveness_Desc" xml:space="preserve">
+    <value>10–100. Percentage of each period that MMCSS spends at reduced thread priority. Values round down to a multiple of ten. 100 disables MMCSS.</value>
+  </data>
+  <data name="System_IdleDetectionCycles_Help" xml:space="preserve">
+    <value>1–31. Consecutive checks that must show other threads have enough CPU time before MMCSS can enter Lazy Mode. Defaults to 2.</value>
+  </data>
+  <data name="System_IdleDetectionCycles_Desc" xml:space="preserve">
+    <value>1–31. Consecutive checks that must show other threads have enough CPU time before MMCSS can enter Lazy Mode. Defaults to 2.</value>
+  </data>
+  <data name="System_LazyModeTimeout_Help" xml:space="preserve">
+    <value>Lazy Mode wait time in 100 ns units. 0 means 100 ms and FFFFFFFF means about 429.5 seconds. Events can end the wait earlier.</value>
+  </data>
+  <data name="System_LazyModeTimeout_Desc" xml:space="preserve">
+    <value>Lazy Mode wait time in 100 ns units. 0 means 100 ms and FFFFFFFF means about 429.5 seconds. Events can end the wait earlier.</value>
+  </data>
+  <data name="Reason_LazyMode_Disabled" xml:space="preserve">
+    <value>NoLazyMode = 1 disables Lazy Mode: IdleDetection and LazyModeTimeout are not used</value>
+  </data>
+  <data name="Reason_LazyMode_Unset" xml:space="preserve">
+    <value>Select NoLazyMode to change Lazy Mode settings</value>
+  </data>
+  <data name="Audio_Affinity_Help" xml:space="preserve">
+    <value>Audio task processor mask in hex. A zero mask or one with no available CPUs uses the system mask.</value>
+  </data>
+  <data name="Audio_Affinity_Desc" xml:space="preserve">
+    <value>Audio task processor mask in hex. A zero mask or one with no available CPUs uses the system mask.</value>
+  </data>
+  <data name="Audio_LatencySensitive_Help" xml:space="preserve">
+    <value>Marks the audio task as latency sensitive.</value>
+  </data>
+  <data name="Audio_LatencySensitive_Desc" xml:space="preserve">
+    <value>Marks the audio task as latency sensitive.</value>
+  </data>
+  <data name="Audio_SchedulingCategory_Help" xml:space="preserve">
+    <value>The audio task’s priority category determines which settings are available below.</value>
+  </data>
+  <data name="Audio_SchedulingCategory_Desc" xml:space="preserve">
+    <value>The audio task’s priority category determines which settings are available below.</value>
+  </data>
+  <data name="Audio_Priority_Help" xml:space="preserve">
+    <value>1–8. Base value for the Medium priority calculation. Applications can adjust each thread’s priority.</value>
+  </data>
+  <data name="Audio_Priority_Desc" xml:space="preserve">
+    <value>1–8. Base value for the Medium priority calculation. Applications can adjust each thread’s priority.</value>
+  </data>
+  <data name="Audio_BackgroundPriority_Help" xml:space="preserve">
+    <value>1–8. In the Low category, adding 7 to this value gives a priority of 8–15.</value>
+  </data>
+  <data name="Audio_BackgroundPriority_Desc" xml:space="preserve">
+    <value>1–8. In the Low category, adding 7 to this value gives a priority of 8–15.</value>
+  </data>
+  <data name="Audio_PriorityWhenYielded_Help" xml:space="preserve">
+    <value>1–19. Caps priority during a timed yield. A priority below the cap stays unchanged. Defaults to 16.</value>
+  </data>
+  <data name="Audio_PriorityWhenYielded_Desc" xml:space="preserve">
+    <value>1–19. Caps priority during a timed yield. A priority below the cap stays unchanged. Defaults to 16.</value>
+  </data>
+  <data name="Reason_Priority_Low" xml:space="preserve">
+    <value>Priority works only with Scheduling Category = Medium. For Low use Background Priority</value>
+  </data>
+  <data name="Reason_Priority_High" xml:space="preserve">
+    <value>High uses a base priority of 24 during Boosted.</value>
+  </data>
+  <data name="Reason_Priority_Unset" xml:space="preserve">
+    <value>Select Scheduling Category to use Priority</value>
+  </data>
+  <data name="Reason_Background_NotLow" xml:space="preserve">
+    <value>Background Priority is available only with Scheduling Category = Low</value>
+  </data>
+  <data name="Reason_Background_Unset" xml:space="preserve">
+    <value>Select Scheduling Category to use Background Priority</value>
+  </data>
+  <data name="Reason_Yielded_Low" xml:space="preserve">
+    <value>Priority When Yielded does not apply when Scheduling Category = Low</value>
+  </data>
+  <data name="Reason_Yielded_Unset" xml:space="preserve">
+    <value>Select Scheduling Category to use Priority When Yielded</value>
+  </data>
+  <data name="Label_MmcssThread" xml:space="preserve">
+    <value>MMCSS thread:</value>
+  </data>
+  <data name="Label_AudioThreadPriority" xml:space="preserve">
+    <value>Audio thread priority:</value>
+  </data>
+  <data name="Label_NdisThread" xml:space="preserve">
+    <value>NDIS thread:</value>
+  </data>
+  <data name="Label_NetAdapterCxThreads" xml:space="preserve">
+    <value>NetAdapterCx threads (Rx/Tx):</value>
+  </data>
+  <data name="Status_Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Status_ActivePriority" xml:space="preserve">
+    <value>Active (Priority {0})</value>
+  </data>
+  <data name="Status_MmcssActiveFixed" xml:space="preserve">
+    <value>Active (Priority 27)</value>
+  </data>
+  <data name="Status_CxActive" xml:space="preserve"><value>Active</value></data>
+  <data name="Status_AudioYield" xml:space="preserve">
+    <value>{0} (Yield — {1})</value>
+  </data>
+  <data name="Ndis_ReceiveWorkerThreadPriority_Help" xml:space="preserve">
+    <value>8 or 16–31. NDIS worker thread priority. Values from 9 to 15 leave the priority at 8.</value>
+  </data>
+  <data name="Ndis_ReceiveWorkerThreadPriority_Desc" xml:space="preserve">
+    <value>8 or 16–31. NDIS worker thread priority. Values from 9 to 15 leave the priority at 8.</value>
+  </data>
+  <data name="Cx_WorkerThreadPriority_Desc" xml:space="preserve"><value>1–15. Receive (RX) thread priority. The app enables RSS and assigns one queue to {0}. Transmit (TX) priority stays the same.</value></data>
+  <data name="Cx_WorkerThreadPriority_Help" xml:space="preserve"><value>Applies to all queues on the RSS base processor dispatcher.</value></data>
+  <data name="CxCustom" xml:space="preserve"><value>This processor already uses a custom ExecutionContext profile.</value></data>
+  <data name="Reason_Ndis_Low" xml:space="preserve">
+    <value>Scheduling Category = Low disables the MMCSS/NDIS thread</value>
+  </data>
+  <data name="Reason_Ndis_Unset" xml:space="preserve">
+    <value>Select Scheduling Category to activate the NDIS thread</value>
+  </data>
+  <data name="Reason_Ndis_ThrottlingDisabled" xml:space="preserve">
+    <value>NetworkThrottlingIndex = FFFFFFFF disables the NDIS thread</value>
+  </data>
+  <data name="Msg_AdminRequired" xml:space="preserve">
+    <value>Administrator privileges are required to apply settings.</value>
+  </data>
+  <data name="Cli_AutoOptimizeSuccess" xml:space="preserve">
+    <value>Auto-optimization completed successfully!</value>
+  </data>
+  <data name="Cli_AutoOptimizeSuccessDetails" xml:space="preserve">
+    <value>System and audio settings have been optimized for low latency.</value>
+  </data>
+  <data name="Cli_AutoOptimizePartial" xml:space="preserve">
+    <value>Auto-optimization completed partially</value>
+  </data>
+  <data name="Cli_SystemProfileApplyFailed" xml:space="preserve">
+    <value> - Failed to fully apply System Profile settings</value>
+  </data>
+  <data name="Cli_AudioApplyFailed" xml:space="preserve">
+    <value> - Failed to fully apply audio task thread settings</value>
+  </data>
+  <data name="Cli_RunGuiForMore" xml:space="preserve">
+    <value>Please run the GUI version for more control</value>
+  </data>
+  <data name="Cli_InvalidArgs" xml:space="preserve">
+    <value>Invalid arguments. Use --help for usage information.</value>
+  </data>
+  <data name="Cli_UsageTitle" xml:space="preserve">
+    <value>MMCSS-TWEAKER</value>
+  </data>
+  <data name="Cli_Usage" xml:space="preserve">
+    <value>Usage:</value>
+  </data>
+  <data name="Cli_Options" xml:space="preserve">
+    <value>Options:</value>
+  </data>
+  <data name="Cli_OptionAutoOptimize" xml:space="preserve"><value>  --auto-optimize [performance|internet]  Omit the argument to choose a profile.</value></data>
+  <data name="Cli_OptionGui" xml:space="preserve">
+    <value>  --gui            Open the window</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Backups" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="ConfigureRss" xml:space="preserve"><value>Configure RSS</value></data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply changes</value>
+  </data>
+  <data name="Optimize" xml:space="preserve">
+    <value>Auto-optimize</value>
+  </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>Unlimited</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Create backup</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Operation failed</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Estimated thread priorities</value>
+  </data>
+  <data name="SelectProfile" xml:space="preserve"><value>Choose a profile</value></data>
+  <data name="Performance" xml:space="preserve"><value>Performance</value></data>
+  <data name="Internet" xml:space="preserve"><value>Internet</value></data>
+  <data name="CxProfile" xml:space="preserve"><value>NetAdapterCx profile</value></data>
+  <data name="CxSummary" xml:space="preserve"><value>Optimal profile for NetAdapterCx. Keeps the current RX priority.</value></data>
+  <data name="PerformanceSummary" xml:space="preserve"><value>This profile may reduce CPU usage. The NDIS worker thread may occasionally start processing packets a few microseconds later.</value></data>
+  <data name="InternetSummary" xml:space="preserve"><value>This profile is designed to process packets entirely in DPCs without handing work off to the NDIS worker thread. As a result, DPCs may take longer to complete.</value></data>
+  <data name="ProfileBackup" xml:space="preserve"><value>The app will back up current settings before applying the profile.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Revert" xml:space="preserve">
+    <value>Restore this backup and discard edits?</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Discard all unsaved changes?</value>
+  </data>
+  <data name="Hint" xml:space="preserve">
+    <value>A backup is created before each write. Times are shown in UTC.</value>
+  </data>
+  <data name="Invalid" xml:space="preserve">
+    <value>Check the value</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>No backups yet</value>
+  </data>
+  <data name="Edited" xml:space="preserve">
+    <value>Edited</value>
+  </data>
+  <data name="Original" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="AudioHint" xml:space="preserve">
+    <value>Edits apply to both Audio and Pro Audio. Current values are from Audio.</value>
+  </data>
+  <data name="Unsupported" xml:space="preserve">
+    <value>Windows 11 x64 or ARM64 required.</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>Unavailable with current settings</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>Developer</value>
+  </data>
+  <data name="Developers" xml:space="preserve"><value>Developers</value></data>
+  <data name="Debug" xml:space="preserve"><value>Debug console</value></data>
+  <data name="Driver" xml:space="preserve"><value>Driver preview</value></data>
+  <data name="Detected" xml:space="preserve"><value>Detected</value></data>
+  <data name="Detect" xml:space="preserve"><value>Automatic</value></data>
+  <data name="DebugHint" xml:space="preserve"><value>Choose a driver to preview the interface. Return to Automatic to exit and discard preview edits.</value></data>
+  <data name="Reset" xml:space="preserve"><value>Reset to defaults</value></data>
+  <data name="ResetHint" xml:space="preserve"><value>Reset the system, audio and network settings managed by MMCSS Tweaker to the app’s defaults. Your backups will be kept.</value></data>
+  <data name="ConfirmReset" xml:space="preserve"><value>Reset the system, audio and network settings to the app’s defaults? Current registry values will be backed up first. Unsaved edits will be discarded.</value></data>
+  <data name="PreviewAction" xml:space="preserve"><value>Preview</value></data>
+  <data name="PreviewNotice" xml:space="preserve"><value>Only the debug view will change. Nothing will be written to the registry.</value></data>
+  <data name="NetAdapterCx" xml:space="preserve"><value>NetAdapterCx</value></data>
+  <data name="CxInternetSummary" xml:space="preserve"><value>Enables RSS with one queue on one processor — {0}. Sets RX priority to 15. TX is unchanged. All queues on this dispatcher share the setting.</value></data>
+  <data name="CxUnavailable" xml:space="preserve"><value>Check the adapter IRQ mask and ExecutionContext profile. Only single processor group systems are supported.</value></data>
+  <data name="Status_CxRx" xml:space="preserve"><value>Active (RX priority {0})</value></data>
+  <data name="CxAffinity" xml:space="preserve"><value>the first CPU in the IRQ mask</value></data>
+  <data name="CxAssign" xml:space="preserve"><value>The adapter interrupt affinity will be set automatically to the selected CPU.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Before you start</value></data>
+  <data name="WelcomeBody" xml:space="preserve"><value>If you’re unfamiliar with MMCSS or unsure what these settings do, we recommend reading the documentation first.</value></data>
+  <data name="Understood" xml:space="preserve"><value>I know what I’m doing</value></data>
+  <data name="OpenDocumentation" xml:space="preserve"><value>Open documentation</value></data>
+  <data name="Documentation" xml:space="preserve"><value>Documentation</value></data>
+  <data name="Applied" xml:space="preserve"><value>Settings applied</value></data>
+  <data name="AppliedBody" xml:space="preserve"><value>Restart Windows for the changes to take effect.</value></data>
+  <data name="FirstRun" xml:space="preserve"><value>First launch</value></data>
+  <data name="Status_Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="ResponsivenessNote" xml:space="preserve"><value>Why SystemResponsiveness = 100 disables MMCSS (Russian)</value></data>
+  <data name="AudioEstimateHint" xml:space="preserve"><value>Audio estimates assume normal AVRT priority (adjustment 0). Yield shows the capped priority.</value></data>
+  <data name="DiscardTitle" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="DiscardAction" xml:space="preserve"><value>Discard</value></data>
+  <data name="RevertTitle" xml:space="preserve"><value>Restore backup</value></data>
+  <data name="ConfirmResetTitle" xml:space="preserve"><value>Reset settings</value></data>
+  <data name="ResetAction" xml:space="preserve"><value>Reset</value></data>
+</root>

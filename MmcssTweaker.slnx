@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/MmcssTweaker.Core/MmcssTweaker.Core.csproj" />
+  <Project Path="src/MmcssTweaker.Windows/MmcssTweaker.Windows.csproj" />
+  <Project Path="src/MmcssTweaker.App/MmcssTweaker.App.csproj" />
+  <Project Path="tests/MmcssTweaker.Core.Tests/MmcssTweaker.Core.Tests.csproj" />
+  <Project Path="tests/MmcssTweaker.Windows.Tests/MmcssTweaker.Windows.Tests.csproj" />
+  <Project Path="tests/MmcssTweaker.Smoke/MmcssTweaker.Smoke.csproj" />
+</Solution>

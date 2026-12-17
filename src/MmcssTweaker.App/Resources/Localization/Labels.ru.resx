@@ -1,0 +1,336 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <data name="System_MaxThreadsPerProcess_Help" xml:space="preserve">
+    <value>8–128. Лимит потоков MMCSS для одного процесса. Для значений вне диапазона используется 32.</value>
+  </data>
+  <data name="System_MaxThreadsPerProcess_Desc" xml:space="preserve">
+    <value>8–128. Лимит потоков MMCSS для одного процесса. Для значений вне диапазона используется 32.</value>
+  </data>
+  <data name="System_MaxThreadsTotal_Help" xml:space="preserve">
+    <value>64–65535. Общий лимит потоков MMCSS. Для значений вне диапазона используется 256.</value>
+  </data>
+  <data name="System_MaxThreadsTotal_Desc" xml:space="preserve">
+    <value>64–65535. Общий лимит потоков MMCSS. Для значений вне диапазона используется 256.</value>
+  </data>
+  <data name="System_NetworkThrottlingIndex_Help" xml:space="preserve">
+    <value>1–70. Ограничивает размер пачки входящих данных (NBL) в NDIS. FFFFFFFF отключает ограничение и связанный с ним поток NDIS.</value>
+  </data>
+  <data name="System_NetworkThrottlingIndex_Desc" xml:space="preserve">
+    <value>1–70. Ограничивает размер пачки входящих данных (NBL) в NDIS. FFFFFFFF отключает ограничение и связанный с ним поток NDIS.</value>
+  </data>
+  <data name="Reason_NetworkThrottling_Unlimited" xml:space="preserve">
+    <value>FFFFFFFF отключает механизм троттлинга и поток NDIS</value>
+  </data>
+  <data name="System_SchedulerTimerResolution_Help" xml:space="preserve">
+    <value>1–10000. Минимальная задержка, которую MMCSS запрашивает при yield с заданным сроком. Единица — 100 нс. 10000 соответствует 1 мс.</value>
+  </data>
+  <data name="System_SchedulerTimerResolution_Desc" xml:space="preserve">
+    <value>1–10000. Минимальная задержка, которую MMCSS запрашивает при yield с заданным сроком. Единица — 100 нс. 10000 соответствует 1 мс.</value>
+  </data>
+  <data name="System_NoLazyMode_Help" xml:space="preserve">
+    <value>0 — разрешить переход в Lazy Mode, когда другим потокам хватает процессорного времени. 1 — пропустить эту проверку.</value>
+  </data>
+  <data name="System_NoLazyMode_Desc" xml:space="preserve">
+    <value>0 — разрешить переход в Lazy Mode, когда другим потокам хватает процессорного времени. 1 — пропустить эту проверку.</value>
+  </data>
+  <data name="System_SchedulerPeriod_Help" xml:space="preserve">
+    <value>50000–1000000. Период планировщика MMCSS в единицах по 100 нс (5–100 мс). SystemResponsiveness задаёт долю фазы Exhausted.</value>
+  </data>
+  <data name="System_SchedulerPeriod_Desc" xml:space="preserve">
+    <value>50000–1000000. Период планировщика MMCSS в единицах по 100 нс (5–100 мс). SystemResponsiveness задаёт долю фазы Exhausted.</value>
+  </data>
+  <data name="System_SystemResponsiveness_Help" xml:space="preserve">
+    <value>10–100. Доля периода, в течение которой MMCSS снижает приоритет потоков. Значения округляются вниз до десятков. При 100 MMCSS отключается.</value>
+  </data>
+  <data name="System_SystemResponsiveness_Desc" xml:space="preserve">
+    <value>10–100. Доля периода, в течение которой MMCSS снижает приоритет потоков. Значения округляются вниз до десятков. При 100 MMCSS отключается.</value>
+  </data>
+  <data name="System_IdleDetectionCycles_Help" xml:space="preserve">
+    <value>1–31. Сколько проверок подряд должны показать, что другим потокам хватает процессорного времени, прежде чем MMCSS сможет перейти в Lazy Mode. По умолчанию 2.</value>
+  </data>
+  <data name="System_IdleDetectionCycles_Desc" xml:space="preserve">
+    <value>1–31. Сколько проверок подряд должны показать, что другим потокам хватает процессорного времени, прежде чем MMCSS сможет перейти в Lazy Mode. По умолчанию 2.</value>
+  </data>
+  <data name="System_LazyModeTimeout_Help" xml:space="preserve">
+    <value>Время ожидания в Lazy Mode в единицах по 100 нс. 0 — 100 мс, FFFFFFFF — около 429,5 с. Событие может завершить ожидание раньше.</value>
+  </data>
+  <data name="System_LazyModeTimeout_Desc" xml:space="preserve">
+    <value>Время ожидания в Lazy Mode в единицах по 100 нс. 0 — 100 мс, FFFFFFFF — около 429,5 с. Событие может завершить ожидание раньше.</value>
+  </data>
+  <data name="Reason_LazyMode_Disabled" xml:space="preserve">
+    <value>NoLazyMode = 1 отключает Lazy Mode: IdleDetection и LazyModeTimeout не используются</value>
+  </data>
+  <data name="Reason_LazyMode_Unset" xml:space="preserve">
+    <value>Выберите NoLazyMode, чтобы изменить параметры Lazy Mode</value>
+  </data>
+  <data name="Audio_Affinity_Help" xml:space="preserve">
+    <value>Маска логических процессоров аудиозадачи в HEX. При 0 или отсутствии доступных CPU в маске используется системная маска.</value>
+  </data>
+  <data name="Audio_Affinity_Desc" xml:space="preserve">
+    <value>Маска логических процессоров аудиозадачи в HEX. При 0 или отсутствии доступных CPU в маске используется системная маска.</value>
+  </data>
+  <data name="Audio_LatencySensitive_Help" xml:space="preserve">
+    <value>Отмечает аудиозадачу как чувствительную к задержкам.</value>
+  </data>
+  <data name="Audio_LatencySensitive_Desc" xml:space="preserve">
+    <value>Отмечает аудиозадачу как чувствительную к задержкам.</value>
+  </data>
+  <data name="Audio_SchedulingCategory_Help" xml:space="preserve">
+    <value>Категория приоритета аудиозадачи. Определяет, какие параметры доступны ниже.</value>
+  </data>
+  <data name="Audio_SchedulingCategory_Desc" xml:space="preserve">
+    <value>Категория приоритета аудиозадачи. Определяет, какие параметры доступны ниже.</value>
+  </data>
+  <data name="Audio_Priority_Help" xml:space="preserve">
+    <value>1–8. Базовое значение для расчёта приоритета в категории Medium. Приложение может задать дополнительную поправку для каждого потока.</value>
+  </data>
+  <data name="Audio_Priority_Desc" xml:space="preserve">
+    <value>1–8. Базовое значение для расчёта приоритета в категории Medium. Приложение может задать дополнительную поправку для каждого потока.</value>
+  </data>
+  <data name="Audio_BackgroundPriority_Help" xml:space="preserve">
+    <value>1–8. В категории Low к указанному значению прибавляется 7. Итоговый приоритет — от 8 до 15.</value>
+  </data>
+  <data name="Audio_BackgroundPriority_Desc" xml:space="preserve">
+    <value>1–8. В категории Low к указанному значению прибавляется 7. Итоговый приоритет — от 8 до 15.</value>
+  </data>
+  <data name="Audio_PriorityWhenYielded_Help" xml:space="preserve">
+    <value>1–19. Верхняя граница приоритета во время yield с заданным сроком. Если приоритет ниже лимита, он не меняется. По умолчанию 16.</value>
+  </data>
+  <data name="Audio_PriorityWhenYielded_Desc" xml:space="preserve">
+    <value>1–19. Верхняя граница приоритета во время yield с заданным сроком. Если приоритет ниже лимита, он не меняется. По умолчанию 16.</value>
+  </data>
+  <data name="Reason_Priority_Low" xml:space="preserve">
+    <value>Priority работает только при Scheduling Category = Medium. Для Low используется Background Priority</value>
+  </data>
+  <data name="Reason_Priority_High" xml:space="preserve">
+    <value>Для High базовый приоритет в фазе Boosted равен 24.</value>
+  </data>
+  <data name="Reason_Priority_Unset" xml:space="preserve">
+    <value>Выберите Scheduling Category, чтобы использовать Priority</value>
+  </data>
+  <data name="Reason_Background_NotLow" xml:space="preserve">
+    <value>Background Priority доступен только при Scheduling Category = Low</value>
+  </data>
+  <data name="Reason_Background_Unset" xml:space="preserve">
+    <value>Выберите Scheduling Category, чтобы использовать Background Priority</value>
+  </data>
+  <data name="Reason_Yielded_Low" xml:space="preserve">
+    <value>Priority When Yielded не применяется при Scheduling Category = Low</value>
+  </data>
+  <data name="Reason_Yielded_Unset" xml:space="preserve">
+    <value>Выберите Scheduling Category, чтобы использовать Priority When Yielded</value>
+  </data>
+  <data name="Label_MmcssThread" xml:space="preserve">
+    <value>Поток MMCSS:</value>
+  </data>
+  <data name="Label_AudioThreadPriority" xml:space="preserve">
+    <value>Приоритет потоков аудио:</value>
+  </data>
+  <data name="Label_NdisThread" xml:space="preserve">
+    <value>Поток NDIS:</value>
+  </data>
+  <data name="Label_NetAdapterCxThreads" xml:space="preserve">
+    <value>Потоки NetAdapterCx (Rx/Tx):</value>
+  </data>
+  <data name="Status_Inactive" xml:space="preserve">
+    <value>Неактивен</value>
+  </data>
+  <data name="Status_ActivePriority" xml:space="preserve">
+    <value>Активен (Приоритет {0})</value>
+  </data>
+  <data name="Status_MmcssActiveFixed" xml:space="preserve">
+    <value>Активен (Приоритет 27)</value>
+  </data>
+  <data name="Status_CxActive" xml:space="preserve"><value>Активны</value></data>
+  <data name="Status_AudioYield" xml:space="preserve">
+    <value>{0} (Yield — {1})</value>
+  </data>
+  <data name="Ndis_ReceiveWorkerThreadPriority_Help" xml:space="preserve">
+    <value>8 или 16–31. Приоритет рабочего потока NDIS. При значениях 9–15 приоритет остаётся равным 8.</value>
+  </data>
+  <data name="Ndis_ReceiveWorkerThreadPriority_Desc" xml:space="preserve">
+    <value>8 или 16–31. Приоритет рабочего потока NDIS. При значениях 9–15 приоритет остаётся равным 8.</value>
+  </data>
+  <data name="Cx_WorkerThreadPriority_Desc" xml:space="preserve"><value>1–15. Приоритет потока приёма (RX). Программа включит RSS с одной очередью. Процессор для приёма — {0}. Приоритет передачи (TX) не изменится.</value></data>
+  <data name="Cx_WorkerThreadPriority_Help" xml:space="preserve"><value>Настройка общая для всех очередей диспетчера базового процессора RSS.</value></data>
+  <data name="CxCustom" xml:space="preserve"><value>Для этого процессора уже задан сторонний профиль ExecutionContext.</value></data>
+  <data name="Reason_Ndis_Low" xml:space="preserve">
+    <value>Scheduling Category = Low отключает поток MMCSS/NDIS</value>
+  </data>
+  <data name="Reason_Ndis_Unset" xml:space="preserve">
+    <value>Выберите Scheduling Category, чтобы активировать NDIS thread</value>
+  </data>
+  <data name="Reason_Ndis_ThrottlingDisabled" xml:space="preserve">
+    <value>NetworkThrottlingIndex = FFFFFFFF отключает поток NDIS</value>
+  </data>
+  <data name="Msg_AdminRequired" xml:space="preserve">
+    <value>Нужны права администратора для применения настроек.</value>
+  </data>
+  <data name="Cli_AutoOptimizeSuccess" xml:space="preserve">
+    <value>Авто-оптимизация выполнена успешно!</value>
+  </data>
+  <data name="Cli_AutoOptimizeSuccessDetails" xml:space="preserve">
+    <value>Системные и аудио настройки оптимизированы для низкой задержки.</value>
+  </data>
+  <data name="Cli_AutoOptimizePartial" xml:space="preserve">
+    <value>Авто-оптимизация выполнена частично</value>
+  </data>
+  <data name="Cli_SystemProfileApplyFailed" xml:space="preserve">
+    <value> - Не удалось полностью применить настройки System Profile</value>
+  </data>
+  <data name="Cli_AudioApplyFailed" xml:space="preserve">
+    <value> - Не удалось полностью применить настройки потоков, которые входят в аудиозадачу</value>
+  </data>
+  <data name="Cli_RunGuiForMore" xml:space="preserve">
+    <value>Запусти GUI версию для более тонкой настройки</value>
+  </data>
+  <data name="Cli_InvalidArgs" xml:space="preserve">
+    <value>Неверные аргументы. Используй --help для справки.</value>
+  </data>
+  <data name="Cli_UsageTitle" xml:space="preserve">
+    <value>MMCSS-TWEAKER</value>
+  </data>
+  <data name="Cli_Usage" xml:space="preserve">
+    <value>Использование:</value>
+  </data>
+  <data name="Cli_Options" xml:space="preserve">
+    <value>Опции:</value>
+  </data>
+  <data name="Cli_OptionAutoOptimize" xml:space="preserve"><value>  --auto-optimize [performance|internet]  Без аргумента открывается выбор профиля.</value></data>
+  <data name="Cli_OptionGui" xml:space="preserve">
+    <value>  --gui            Открыть окно</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="Audio" xml:space="preserve">
+    <value>Аудио</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>Сеть</value>
+  </data>
+  <data name="Backups" xml:space="preserve">
+    <value>Резервные копии</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="ConfigureRss" xml:space="preserve"><value>Настроить RSS</value></data>
+  <data name="Apply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="Optimize" xml:space="preserve">
+    <value>Авто-оптимизация</value>
+  </data>
+  <data name="Unlimited" xml:space="preserve">
+    <value>Без ограничения</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Создать копию</value>
+  </data>
+  <data name="Restore" xml:space="preserve">
+    <value>Восстановить</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Ошибка операции</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Ожидаемые приоритеты потоков</value>
+  </data>
+  <data name="SelectProfile" xml:space="preserve"><value>Выберите профиль</value></data>
+  <data name="Performance" xml:space="preserve"><value>Производительность</value></data>
+  <data name="Internet" xml:space="preserve"><value>Интернет</value></data>
+  <data name="CxProfile" xml:space="preserve"><value>Профиль NetAdapterCx</value></data>
+  <data name="CxSummary" xml:space="preserve"><value>Оптимальный профиль для NetAdapterCx. Текущий приоритет RX сохранится.</value></data>
+  <data name="PerformanceSummary" xml:space="preserve"><value>Профиль рассчитан на снижение нагрузки на процессор. Поток NDIS иногда может начинать обработку пакетов с задержкой в несколько микросекунд.</value></data>
+  <data name="InternetSummary" xml:space="preserve"><value>Профиль рассчитан на обработку пакетов целиком в DPC, без передачи работы потоку NDIS. Из-за этого DPC могут выполняться дольше.</value></data>
+  <data name="ProfileBackup" xml:space="preserve"><value>Перед применением программа сохранит резервную копию текущих параметров.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Revert" xml:space="preserve">
+    <value>Восстановить выбранную копию и сбросить изменения?</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Сбросить все несохранённые изменения?</value>
+  </data>
+  <data name="Hint" xml:space="preserve">
+    <value>Перед каждой записью создаётся копия. Время указано в UTC.</value>
+  </data>
+  <data name="Invalid" xml:space="preserve">
+    <value>Проверьте значение</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>Пока нет копий</value>
+  </data>
+  <data name="Edited" xml:space="preserve">
+    <value>Изменено</value>
+  </data>
+  <data name="Original" xml:space="preserve">
+    <value>Текущее</value>
+  </data>
+  <data name="AudioHint" xml:space="preserve">
+    <value>Изменения применяются к Audio и Pro Audio. Показаны значения Audio.</value>
+  </data>
+  <data name="Unsupported" xml:space="preserve">
+    <value>Требуется Windows 11 x64 или ARM64.</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>Недоступно при текущих настройках</value>
+  </data>
+  <data name="Developer" xml:space="preserve">
+    <value>Разработчик</value>
+  </data>
+  <data name="Developers" xml:space="preserve"><value>Разработчики</value></data>
+  <data name="Debug" xml:space="preserve"><value>Отладка</value></data>
+  <data name="Driver" xml:space="preserve"><value>Тип драйвера</value></data>
+  <data name="Detected" xml:space="preserve"><value>Обнаружен</value></data>
+  <data name="Detect" xml:space="preserve"><value>Авто</value></data>
+  <data name="DebugHint" xml:space="preserve"><value>Выберите драйвер для проверки интерфейса. «Авто» вернёт исходные поля и сбросит изменения в режиме отладки.</value></data>
+  <data name="Reset" xml:space="preserve"><value>Сбросить по умолчанию</value></data>
+  <data name="ResetHint" xml:space="preserve"><value>Сброс затронет параметры системы, аудио и сети, которыми управляет MMCSS Tweaker. Все резервные копии сохранятся.</value></data>
+  <data name="ConfirmReset" xml:space="preserve"><value>Вернуть параметры системы, аудио и сети к значениям по умолчанию из MMCSS Tweaker? Перед сбросом программа сохранит текущие значения реестра. Несохранённые правки будут потеряны.</value></data>
+  <data name="PreviewAction" xml:space="preserve"><value>Предпросмотр</value></data>
+  <data name="PreviewNotice" xml:space="preserve"><value>Изменятся только поля отладки. Записи в реестр не будет.</value></data>
+  <data name="NetAdapterCx" xml:space="preserve"><value>NetAdapterCx</value></data>
+  <data name="CxInternetSummary" xml:space="preserve"><value>Включает RSS с одной очередью на один процессор — {0}. Задаёт приоритет 15 для RX. TX без изменений. Настройка общая для очередей этого диспетчера.</value></data>
+  <data name="CxUnavailable" xml:space="preserve"><value>Проверьте маску IRQ адаптера и доступность профиля ExecutionContext. Поддерживается одна группа процессоров.</value></data>
+  <data name="Status_CxRx" xml:space="preserve"><value>Активны (приоритет RX — {0})</value></data>
+  <data name="CxAffinity" xml:space="preserve"><value>первый CPU из маски IRQ</value></data>
+  <data name="CxAssign" xml:space="preserve"><value>Программа автоматически задаст привязку прерываний адаптера к выбранному CPU.</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Перед началом работы</value></data>
+  <data name="WelcomeBody" xml:space="preserve"><value>Если вы не знакомы с MMCSS или не уверены, за что отвечают параметры, рекомендуем сначала прочитать документацию.</value></data>
+  <data name="Understood" xml:space="preserve"><value>Я знаю, что делаю</value></data>
+  <data name="OpenDocumentation" xml:space="preserve"><value>Перейти к документации</value></data>
+  <data name="Documentation" xml:space="preserve"><value>Документация</value></data>
+  <data name="Applied" xml:space="preserve"><value>Настройки применены</value></data>
+  <data name="AppliedBody" xml:space="preserve"><value>Чтобы применить изменения, перезагрузите Windows.</value></data>
+  <data name="FirstRun" xml:space="preserve"><value>Первый запуск</value></data>
+  <data name="Status_Disabled" xml:space="preserve"><value>Отключён</value></data>
+  <data name="ResponsivenessNote" xml:space="preserve"><value>Почему SystemResponsiveness = 100 отключает MMCSS</value></data>
+  <data name="AudioEstimateHint" xml:space="preserve"><value>Оценка аудио рассчитана для обычного приоритета AVRT (поправка 0). Yield показывает приоритет с учётом лимита.</value></data>
+  <data name="DiscardTitle" xml:space="preserve"><value>Несохранённые изменения</value></data>
+  <data name="DiscardAction" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="RevertTitle" xml:space="preserve"><value>Восстановление из копии</value></data>
+  <data name="ConfirmResetTitle" xml:space="preserve"><value>Сброс настроек</value></data>
+  <data name="ResetAction" xml:space="preserve"><value>Сбросить</value></data>
+</root>
