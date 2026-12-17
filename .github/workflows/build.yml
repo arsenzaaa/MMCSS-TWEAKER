@@ -1,9 +1,13 @@
 name: Windows build
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    tags:
+      - '**'
 permissions:
   contents: read
 jobs:
   build:
+    if: github.event.created
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@v4
